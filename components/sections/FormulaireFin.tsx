@@ -11,7 +11,7 @@ const insecable = (v: string) => v.replace(/ ([:;!?])/g, '\u00a0$1')
 export function FormulaireFin({ titre, texte }: { titre: string; texte: string }) {
   return (
     <section id="devis" className="bg-white py-12 lg:py-24" aria-labelledby="devis-titre">
-      <div className="mx-auto grid max-w-7xl items-center gap-8 px-6 lg:grid-cols-12 lg:gap-12 lg:px-10">
+      <div className="mx-auto grid max-w-7xl items-start gap-8 px-6 lg:grid-cols-12 lg:gap-12 lg:px-10">
         <div className="text-center lg:col-span-5 lg:text-left">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-braise-600">Votre demande</p>
           <h2 id="devis-titre" className="mt-4 text-3xl leading-snug md:text-4xl">
