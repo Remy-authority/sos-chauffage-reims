@@ -26,12 +26,14 @@ type Reglage = Omit<Bloc1Page, 'surtitre'>
 export const BLOC1_ZONES: Record<string, Reglage> = {
   betheny: {
     titre: ['Chauffagiste à Bétheny :', 'chaudière et PAC'],
+    accent: 'PAC',
     phrase: ['Bois, solaire, géothermie ou autre énergie :', '223 foyers en 2023, contre 126 en 2012.'],
     photo: '/bloc1/zones-betheny',
     alt: "Unité extérieure de pompe à chaleur posée sur une dalle, contre le bardage d'une maison",
   },
   bezannes: {
     titre: ['Chauffagiste à Bezannes,', 'logements récents'],
+    accent: 'logements récents',
     phrase: ['Les appartements font 69,5 % des logements', 'en 2023, contre 17,4 % en 2012.'],
     photo: '/bloc1/zones-bezannes',
     alt: "Chaudière murale à gaz et ses raccords en cuivre, dans l'entrée d'un logement",
@@ -52,12 +54,14 @@ export const BLOC1_ZONES: Record<string, Reglage> = {
   },
   muizon: {
     titre: ['Chauffagiste à Muizon', 'pour grandes maisons'],
+    accent: 'grandes maisons',
     phrase: ['Une résidence principale compte en moyenne', '5,0 pièces à Muizon en 2023.'],
     photo: '/bloc1/zones-muizon',
     alt: "Manomètre de pression en façade d'une chaudière murale",
   },
   prunay: {
     titre: ['Chauffagiste à Prunay,', 'hors réseau de gaz'],
+    accent: 'réseau de gaz',
     phrase: ['Seules 13 des 420 résidences principales', 'au gaz de ville ou en réseau de chaleur.'],
     photo: '/bloc1/zones-prunay',
     alt: "Unité extérieure de pompe à chaleur fixée en façade, au-dessus d'un lit de gravier",
@@ -78,18 +82,21 @@ export const BLOC1_ZONES: Record<string, Reglage> = {
   },
   sillery: {
     titre: ['Chauffagiste à Sillery,', 'toutes énergies'],
+    accent: 'toutes énergies',
     phrase: ["L'électricité chauffe 43,6 % des foyers,", 'devant le gaz et les réseaux (29,4 %).'],
     photo: '/bloc1/zones-sillery',
     alt: "Ballon d'eau chaude électrique et ses raccords en cuivre, dans un cellier",
   },
   taissy: {
     titre: ['Chauffagiste à Taissy :', 'radiateurs, chaudière'],
+    accent: 'radiateurs',
     phrase: ['68,3 % des ménages occupent leur logement', 'depuis 10 ans ou plus.'],
     photo: '/bloc1/zones-taissy',
     alt: "Désembouage d'un circuit de radiateurs",
   },
   tinqueux: {
     titre: ['Chauffagiste à Tinqueux,', 'chaudières gaz'],
+    accent: 'chaudières gaz',
     phrase: ['Gaz de ville ou réseau de chaleur', 'pour 80,4 % des foyers en 2023.'],
     photo: '/bloc1/zones-tinqueux',
     alt: "Main gantée qui montre le manomètre d'une chaudière murale à gaz",
@@ -127,6 +134,7 @@ export const BLOC1_SERVICES: Record<string, Reglage> = {
   },
   'depannage-climatisation': {
     titre: ['Clim en panne à Reims,', 'nos dépannages'],
+    accent: 'dépannages',
     phrase: ["Un split qui souffle tiède, de l'eau", "qui goutte sous l'unité murale ?"],
     photo: '/bloc1/services-clim',
     alt: 'Unité murale de climatisation',
@@ -140,6 +148,7 @@ export const BLOC1_SERVICES: Record<string, Reglage> = {
   },
   'entretien-chaudiere-annuel': {
     titre: ['Entretien chaudière', 'à Reims, gaz ou fioul'],
+    accent: 'à Reims',
     phrase: ['La visite qui repère, hors saison, ce qui', 'aurait provoqué une panne en plein hiver.'],
     photo: '/bloc1/services-entretien',
     alt: "Mains gantées qui démontent le brûleur d'une chaudière murale ouverte",
