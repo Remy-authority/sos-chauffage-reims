@@ -1,3 +1,22 @@
+# 01/12/2026 : BLOC 1 PARTOUT (zones, prestations, Tarifs avec le formulaire en haut, texte ouvert)
+Branche `bloc1-partout`, jamais main avant le GO. Durée annoncée : un jour et demi (début 01/12 10 h 36 Paris).
+Note AVANT (grille §8) : 1 ✅ 2 ✅ 3 ✅ 4 ✅ 5 ❌ 6 ✅ 7 ❌ (pages intérieures sans bloc 1 ni formulaire) 8 ✅ 9 ✅ 10 ✅ = 8/10. Cible 9/10 (5 hors périmètre).
+Texte fermé en ligne : seulement la FAQ du bas (+ volets du pied de page). Rien d'autre à rouvrir.
+Requêtes GSC 90 j à garder dans le HTML (#R68) : entretien « entretien chaudiere reims » ; fuite « recherche de fuite reims » ;
+urgence « urgence chaudière, depannage chauffage urgence, urgence chauffage, chauffagiste urgence, sos chaudiere, sos chauffage, sos depannage chaudiere, depannage chauffage, chauffage urgence » ;
+bezannes « sos chauffage, depannage chauffage » ; cernay « dépannage chaudière fioul » ; cormontreuil « ramonage cormontreuil, chauffagiste cormontreuil » ; witry « dépannage chauffage reims, chauffagiste witry les reims ».
+Preuve AVANT (01/12) : les 25 expressions ont tous leurs mots sur la prod (0 manquant). Questions cherchées non couvertes : aucune (GSC 90 j toutes couvertes ; pannes courantes, sécurité, pression, fuite, bruit, radiateur froid en haut/en bas, PAC en défaut, déjà traitées dans les blocs ou la FAQ ; DataForSEO à sec, 402) : aucun bloc ajouté.
+- [ ] 1. Photos du bloc 1 (22) : photo de LA prestation, jamais la maison ni le paysage, aucune en double ; agrandies en local (0 €), ordi ≥ 2400 px, téléphone portrait ≈ 2700 px, nouveaux noms
+- [ ] 2. Composant bloc 1 intérieur à moi (titre 2 lignes, phrase, photo, formulaire actuel tel quel, centré au téléphone, sans bouton vers le bas ni /contact)
+- [ ] 3. Zones : bloc 1, cartes prestations fixes, texte mot pour mot ouvert, FAQ unique en bas, formulaire de fin
+- [ ] 4. Prestations : bloc 1, texte ouvert, un visuel tous les 2 blocs, fonds alternés, FAQ unique, formulaire de fin
+- [ ] 5. Tarifs : bloc 1 (fourchette déjà sourcée), tableaux en vrai texte, formulaire de fin gardé, liens inchangés
+- [ ] 6. Espacements 48 px au téléphone, jamais plus de 56 ; aucun id en double ; SuiviVisite une seule fois
+- [ ] 7. Contrôles : curl des requêtes, check-texte --interieure x3, check-nettete, Lighthouse aperçu/prod, anti-copie, audit-design, captures 390/485/820/1440, controle.sh
+- [ ] 8. Relecture à froid (un seul sous-agent Opus neuf), défauts revérifiés
+- [ ] 9. Aperçu + captures à Rémy, question du GO
+- [ ] 10. Après GO : mise en ligne, curl 200, Rank OS travaux + capture, tâche cochée, Indexation, fin de site CODE 0, ETAT + todo
+
 # 22/11/2026 : REFONTE TÉLÉPHONE DE L'ACCUEIL (retours de Rémy sur l'aperçu atelier-22-11)
 Branche `atelier-22-11`. EN LIGNE le 22/11 (GO Rémy « Ok GO »), main b9d17aa.
 Note AVANT (grille §8 de regle-mise-a-jour-site) : 1 ✅ 2 ✅ 3 ✅ 4 ❌ (carte hors 40 km) 5 ❌ (non vérifié) 6 ✅ 7 ❌ (bloc 1 refusé) 8 ❌ (photo pourquoi-nous, formulaire pas en dernier) 9 ❌ (volets non centrés, logo à icône) 10 ❌ = 4/10

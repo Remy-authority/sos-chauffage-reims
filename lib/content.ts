@@ -236,18 +236,21 @@ export interface Tarifs {
   faq: FaqItem[]
 }
 
-function readJsonFile<T>(file: string): T | undefined {
+function readJsonFile<T>(file: string, reviver?: (cle: string, v: unknown) => unknown): T | undefined {
   const full = path.join(CONTENT_DIR, file)
   if (!fs.existsSync(full)) return undefined
   try {
-    return JSON.parse(fs.readFileSync(full, 'utf8')) as T
+    return JSON.parse(fs.readFileSync(full, 'utf8'), reviver) as T
   } catch (e) {
     throw new Error(`content/${file} : JSON invalide, ${(e as Error).message}`)
   }
 }
 
 export function getTarifs(): Tarifs | undefined {
-  const t = readJsonFile<Tarifs>('tarifs.json')
+  // Insécables comme les autres pages ; title et description servis restent tels quels (#R68).
+  const t = readJsonFile<Tarifs>('tarifs.json', (cle, v) =>
+    cle === 'metaTitle' || cle === 'metaDescription' ? v : insecables(cle, v),
+  )
   if (!t) return undefined
   return {
     ...t,

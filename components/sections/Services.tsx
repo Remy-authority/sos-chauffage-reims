@@ -13,7 +13,7 @@ import type { Service } from '@/lib/content'
  * photos de l'ancien bloc « situations » reprennent leur prestation : ce bloc les remplace
  * (relecture du 30/10/2026, l'accueil citait trois fois les mêmes pannes).
  */
-const PHOTOS: Record<string, { src: string; alt: string }> = {
+export const PHOTOS: Record<string, { src: string; alt: string }> = {
   'urgence-depannage-chauffage-chaudiere': {
     src: '/services/urgence-depannage-chauffage-chaudiere.jpg',
     alt: 'Buanderie avec une chaudière murale et une caisse à outils ouverte au sol',

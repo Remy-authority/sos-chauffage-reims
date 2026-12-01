@@ -1,21 +1,33 @@
 import { enParagraphes } from '@/lib/text'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import Image from 'next/image'
 import { notFound } from 'next/navigation'
-import { ArrowRight, Phone } from 'lucide-react'
-import { getRelatedArticles, getService, getServices, getZones, resolveBlockImage } from '@/lib/content'
+import { getRelatedArticles, getService, getServices, getZones, resolveBlockImage, type ContentBlock } from '@/lib/content'
 import { buildMetadata, jsonLdScript, serviceJsonLd } from '@/lib/seo'
 import { siteConfig } from '@/config/site.config'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
-import { Button } from '@/components/ui/Button'
 import { Faq } from '@/components/ui/Faq'
-import { CtaBanner } from '@/components/ui/CtaBanner'
 import { AnimatedSection } from '@/components/ui/AnimatedSection'
 import { ServiceIcon } from '@/components/ui/ServiceIcon'
 import { ServiceQuickFacts } from '@/components/ui/ServiceQuickFacts'
 import { ServiceBlock } from '@/components/ui/ServiceBlock'
 import { PrixBloc } from '@/components/ui/PrixBloc'
+import { Bloc1Interieur } from '@/components/sections/Bloc1Interieur'
+import { FormulaireFin } from '@/components/sections/FormulaireFin'
+import { BLOC1_SERVICES } from '@/lib/bloc1-pages'
+
+/**
+ * Corps des prestations (01/12/2026) : les blocs vont deux par deux, chaque paire sur son
+ * propre fond (craie puis blanc), pour qu'un visuel revienne au moins tous les deux blocs.
+ * Mêmes blocs, même ordre, mêmes mots.
+ */
+function parPaires(blocs: ContentBlock[]): ContentBlock[][] {
+  const paires: ContentBlock[][] = []
+  for (let i = 0; i < blocs.length; i += 2) paires.push(blocs.slice(i, i + 2))
+  return paires
+}
+
+const FOND = ['bg-white', 'bg-craie-50'] as const
 
 // 100 % SSG : une page statique par prestation.
 export const dynamicParams = false
@@ -43,6 +55,14 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
   const articles = getRelatedArticles(service.slug)
   const zones = getZones().slice(0, 6)
   const firstImageIndex = service.blocks.findIndex((b) => resolveBlockImage(b))
+  const bloc1 = BLOC1_SERVICES[service.slug]
+  // Garde-fou : le H1 reste celui du contenu, mot pour mot (aucun H1 changé, #R68).
+  if (!bloc1 || bloc1.titre.join(' ') !== service.h1) {
+    throw new Error(`Bloc 1 de ${service.slug} : titre absent ou différent du H1 « ${service.h1} »`)
+  }
+  const paires = parPaires(service.blocks)
+  // Le fond de la dernière section suit l'alternance des paires.
+  const fondFin = FOND[paires.length % 2]
 
   return (
     <>
@@ -51,7 +71,10 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
         dangerouslySetInnerHTML={{ __html: jsonLdScript(serviceJsonLd(service)) }}
       />
 
+      <Bloc1Interieur page={{ ...bloc1, surtitre: `${service.navTitle} · ${siteConfig.city}` }} />
+
       <Breadcrumbs
+        sousBloc1
         items={[
           { name: 'Accueil', path: '/' },
           { name: 'Prestations', path: '/#prestations' },
@@ -59,62 +82,30 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
         ]}
       />
 
-      {/* En-tête sombre de la prestation */}
-      <section className="grain relative overflow-hidden bg-gradient-to-b from-fonte-950 via-fonte-900 to-fonte-950 py-16 lg:py-20">
-        <div aria-hidden="true" className="trame absolute inset-0" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-12 lg:px-10">
-          <div className="text-center lg:col-span-7 lg:text-left">
-            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-[3px] bg-flamme-500/15 text-flamme-300 ring-1 ring-flamme-400/25 lg:mx-0">
-              <ServiceIcon icon={service.icon} className="h-6 w-6" />
-            </span>
-            <h1 className="mt-6 text-4xl leading-[1.1] text-craie-50 md:text-5xl">{service.h1}</h1>
-            {enParagraphes(service.intro).map((p, i) => (
-              <p
-                key={p.slice(0, 40)}
-                className={`mx-auto ${i ? 'mt-4' : 'mt-6'} max-w-2xl text-lg leading-relaxed text-craie-200 lg:mx-0`}
-              >
-                {p}
-              </p>
+      {/* La réponse courte de la prestation, mot pour mot, et ses points clés. */}
+      <section className="bg-craie-50 py-12 lg:py-20" aria-label={`${service.navTitle} : l'essentiel`}>
+        <div className="mx-auto max-w-3xl px-6 lg:px-10">
+          <div className="space-y-4 text-center text-lg leading-relaxed text-craie-700 lg:text-left">
+            {enParagraphes(service.intro).map((p) => (
+              <p key={p.slice(0, 40)}>{p}</p>
             ))}
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
-              <Button href={`tel:${siteConfig.phone}`} variant="braise" size="lg">
-                <Phone size={18} strokeWidth={2.5} />
-                {siteConfig.phoneDisplay}
-              </Button>
-              <Button href="/contact#formulaire" variant="voile" size="lg">
-                Décrire ma situation
-                <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
-              </Button>
-            </div>
           </div>
-
-          {service.image && (
-            <div className="lg:col-span-5">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-panneau border border-flamme-400/20 shadow-pose">
-                <Image
-                  src={service.image}
-                  alt={service.h1}
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 460px, 100vw"
-                  className="object-cover"
-                />
-              </div>
-            </div>
-          )}
+          <ServiceQuickFacts bullets={service.bullets} />
         </div>
       </section>
 
-      <article className="bg-craie-50 py-16 lg:py-24">
-        <div className="mx-auto max-w-3xl px-6 lg:px-10">
-          <ServiceQuickFacts bullets={service.bullets} />
-
-          <div className="texte-page mt-12 space-y-10">
-            {service.blocks.map((b, i) => (
-              <ServiceBlock key={b.heading} block={b} eager={i === firstImageIndex} />
+      {paires.map((paire, n) => (
+        <div key={paire[0].heading} className={`${FOND[n % 2]} py-12 lg:py-20`}>
+          <div className="texte-page mx-auto max-w-3xl space-y-10 px-6 lg:px-10 [&>*:first-child>h2]:mt-0">
+            {paire.map((b) => (
+              <ServiceBlock key={b.heading} block={b} eager={service.blocks.indexOf(b) === firstImageIndex} />
             ))}
           </div>
+        </div>
+      ))}
 
+      <div className={`${fondFin} py-12 lg:py-20`}>
+        <div className="mx-auto max-w-3xl px-6 lg:px-10 [&>*:first-child]:mt-0">
           <PrixBloc ids={service.prix} />
 
           {related.length > 0 && (
@@ -185,13 +176,13 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
             </AnimatedSection>
           )}
         </div>
-      </article>
+      </div>
 
       <Faq items={service.faq} eyebrow={service.navTitle} />
 
-      <CtaBanner
-        title={`${service.navTitle} à ${siteConfig.city} ?`}
-        subtitle="Un appel vous donne un premier chiffrage sur le moment. Sinon, laissez la description en ligne : nous revenons vers vous."
+      <FormulaireFin
+        titre={`${service.navTitle} à ${siteConfig.city} ?`}
+        texte="Un appel vous donne un premier chiffrage sur le moment. Sinon, laissez la description en ligne : nous revenons vers vous."
       />
     </>
   )

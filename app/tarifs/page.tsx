@@ -1,11 +1,12 @@
 import { enParagraphes } from '@/lib/text'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { CalendarClock, Phone } from 'lucide-react'
+import { Phone } from 'lucide-react'
 import { getTarifs, publicFileExists, resolveBlockImage } from '@/lib/content'
 import { buildMetadata } from '@/lib/seo'
 import { siteConfig } from '@/config/site.config'
-import { PageHeader } from '@/components/layout/PageHeader'
+import { Bloc1Interieur } from '@/components/sections/Bloc1Interieur'
+import { BLOC1_TARIFS } from '@/lib/bloc1-pages'
 import { AnimatedSection } from '@/components/ui/AnimatedSection'
 import { Button } from '@/components/ui/Button'
 import { Faq } from '@/components/ui/Faq'
@@ -36,26 +37,28 @@ export default function TarifsPage() {
   const t = getTarifs()
   if (!t) notFound()
 
-  const cover = t.cover && publicFileExists(t.cover.src) ? t.cover : undefined
   const firstImageIndex = t.blocks.findIndex((b) => resolveBlockImage(b))
+  // Garde-fou : le H1 reste celui du contenu, mot pour mot (aucun H1 changé, #R68).
+  if (BLOC1_TARIFS.titre.join(' ') !== t.h1) {
+    throw new Error(`Bloc 1 de /tarifs : titre différent du H1 « ${t.h1} »`)
+  }
 
   return (
     <>
-      <PageHeader eyebrow="Tarifs" title={t.h1} subtitle={enParagraphes(t.intro).map((p, i) => (
-          <span key={p.slice(0, 40)} className={i ? 'mt-4 block' : 'block'}>
-            {p}
-          </span>
-        ))} image={cover}>
-        <p className="mt-6 inline-flex items-center gap-2 rounded-[3px] border border-craie-50/15 bg-craie-50/5 px-4 py-2 text-sm text-craie-200">
-          <CalendarClock size={16} className="text-braise-400" aria-hidden="true" />
-          Mis à jour : {t.miseAJour}
-        </p>
-      </PageHeader>
+      <Bloc1Interieur page={{ ...BLOC1_TARIFS, surtitre: `Tarifs · mis à jour\u00a0: ${t.miseAJour}` }} />
 
       {/* Tableaux poste par poste, un par groupe. Sur téléphone, chaque ligne
           devient une carte empilée (aucun débordement horizontal). */}
-      <section className="bg-craie-50 py-16 lg:py-24" aria-label="Grille de prix">
+      <section className="bg-craie-50 py-12 lg:py-24" aria-label="Grille de prix">
         <div className="mx-auto max-w-6xl space-y-14 px-6 lg:px-10">
+          {/* L'introduction de la page, mot pour mot (la date est dans le sur-titre du bloc 1). */}
+          <div className="mx-auto max-w-3xl text-center">
+            {enParagraphes(t.intro).map((p, i) => (
+              <p key={p.slice(0, 40)} className={`${i ? 'mt-4' : ''} text-lg leading-relaxed text-craie-700`}>
+                {p}
+              </p>
+            ))}
+          </div>
           {t.groupes.map((g) => (
             <AnimatedSection key={g.titre} as="section">
               <h2 className="text-center text-3xl leading-snug lg:text-left">{g.titre}</h2>
@@ -108,8 +111,8 @@ export default function TarifsPage() {
       </section>
 
       {t.blocks.length > 0 && (
-        <article className="bg-white py-16 lg:py-24">
-          <div className="texte-page mx-auto max-w-3xl space-y-10 px-6 lg:px-10">
+        <article className="bg-white py-12 lg:py-24">
+          <div className="texte-page mx-auto max-w-3xl space-y-10 px-6 lg:px-10 [&>*:first-child>h2]:mt-0">
             {t.blocks.map((b, i) => (
               <ServiceBlock key={b.heading} block={b} eager={i === firstImageIndex} />
             ))}
@@ -118,7 +121,7 @@ export default function TarifsPage() {
       )}
 
       {t.cas.length > 0 && (
-        <section className="bg-craie-100 py-16 lg:py-24" aria-labelledby="cas-concrets">
+        <section className="bg-craie-100 py-12 lg:py-24" aria-labelledby="cas-concrets">
           <div className="mx-auto max-w-6xl px-6 lg:px-10">
             <h2 id="cas-concrets" className="text-center text-3xl leading-snug md:text-4xl lg:text-left">
               Cas concrets, chiffrés
@@ -154,7 +157,7 @@ export default function TarifsPage() {
 
       <Faq items={t.faq} eyebrow="Tarifs" />
 
-      <section className="bg-craie-50 py-16 lg:py-24" aria-labelledby="demande-prix">
+      <section className="bg-craie-50 py-12 lg:py-24" aria-labelledby="demande-prix">
         <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-12 lg:px-10">
           <div className="text-center lg:col-span-5 lg:text-left">
             <h2 id="demande-prix" className="text-3xl leading-snug md:text-4xl">

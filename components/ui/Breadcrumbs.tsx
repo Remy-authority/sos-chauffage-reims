@@ -4,11 +4,15 @@ import { breadcrumbJsonLd, jsonLdScript } from '@/lib/seo'
 
 /**
  * Fil d'Ariane posé sous le header fixe, sur le fond crème. Émet aussi le
- * BreadcrumbList JSON-LD correspondant.
+ * BreadcrumbList JSON-LD correspondant. `sousBloc1` : posé sous le bloc 1 (zones, prestations,
+ * Tarifs, 01/12/2026), il n'a plus à laisser la place de l'en-tête.
  */
-export function Breadcrumbs({ items }: { items: { name: string; path: string }[] }) {
+export function Breadcrumbs({ items, sousBloc1 = false }: { items: { name: string; path: string }[]; sousBloc1?: boolean }) {
   return (
-    <nav aria-label="Fil d'Ariane" className="border-b border-craie-200 bg-craie-100/70 pt-24 lg:pt-28">
+    <nav
+      aria-label="Fil d'Ariane"
+      className={`border-b border-craie-200 bg-craie-100/70${sousBloc1 ? '' : ' pt-24 lg:pt-28'}`}
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(breadcrumbJsonLd(items)) }}
