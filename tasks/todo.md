@@ -6,12 +6,12 @@ Requêtes GSC 90 j à garder dans le HTML (#R68) : entretien « entretien chaudi
 urgence « urgence chaudière, depannage chauffage urgence, urgence chauffage, chauffagiste urgence, sos chaudiere, sos chauffage, sos depannage chaudiere, depannage chauffage, chauffage urgence » ;
 bezannes « sos chauffage, depannage chauffage » ; cernay « dépannage chaudière fioul » ; cormontreuil « ramonage cormontreuil, chauffagiste cormontreuil » ; witry « dépannage chauffage reims, chauffagiste witry les reims ».
 Preuve AVANT (01/12) : les 25 expressions ont tous leurs mots sur la prod (0 manquant). Questions cherchées non couvertes : aucune (GSC 90 j toutes couvertes ; pannes courantes, sécurité, pression, fuite, bruit, radiateur froid en haut/en bas, PAC en défaut, déjà traitées dans les blocs ou la FAQ ; DataForSEO à sec, 402) : aucun bloc ajouté.
-- [ ] 1. Photos du bloc 1 (22) : photo de LA prestation, jamais la maison ni le paysage, aucune en double ; agrandies en local (0 €), ordi ≥ 2400 px, téléphone portrait ≈ 2700 px, nouveaux noms
-- [ ] 2. Composant bloc 1 intérieur à moi (titre 2 lignes, phrase, photo, formulaire actuel tel quel, centré au téléphone, sans bouton vers le bas ni /contact)
-- [ ] 3. Zones : bloc 1, cartes prestations fixes, texte mot pour mot ouvert, FAQ unique en bas, formulaire de fin
-- [ ] 4. Prestations : bloc 1, texte ouvert, un visuel tous les 2 blocs, fonds alternés, FAQ unique, formulaire de fin
-- [ ] 5. Tarifs : bloc 1 (fourchette déjà sourcée), tableaux en vrai texte, formulaire de fin gardé, liens inchangés
-- [ ] 6. Espacements 48 px au téléphone, jamais plus de 56 ; aucun id en double ; SuiviVisite une seule fois
+- [x] 1. Photos du bloc 1 (22) : photo de LA prestation, jamais la maison ni le paysage, aucune en double ; agrandies en local (0 €), ordi ≥ 2400 px, téléphone portrait ≈ 2700 px, nouveaux noms
+- [x] 2. Composant bloc 1 intérieur à moi (titre 2 lignes, phrase, photo, formulaire actuel tel quel, centré au téléphone, sans bouton vers le bas ni /contact)
+- [x] 3. Zones : bloc 1, cartes prestations fixes, texte mot pour mot ouvert, FAQ unique en bas, formulaire de fin
+- [x] 4. Prestations : bloc 1, texte ouvert, un visuel tous les 2 blocs, fonds alternés, FAQ unique, formulaire de fin
+- [x] 5. Tarifs : bloc 1 (fourchette déjà sourcée), tableaux en vrai texte, formulaire de fin gardé, liens inchangés
+- [x] 6. Espacements 48 px au téléphone, jamais plus de 56 ; aucun id en double ; SuiviVisite une seule fois
 - [ ] 7. Contrôles : curl des requêtes, check-texte --interieure x3, check-nettete, Lighthouse aperçu/prod, anti-copie, audit-design, captures 390/485/820/1440, controle.sh
 - [ ] 8. Relecture à froid (un seul sous-agent Opus neuf), défauts revérifiés
 - [ ] 9. Aperçu + captures à Rémy, question du GO

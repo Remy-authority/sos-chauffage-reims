@@ -3,6 +3,7 @@ import { getImageProps } from 'next/image'
 import { LeadForm } from '@/components/ui/LeadForm'
 import { NoteBloc1 } from '@/components/ui/Atelier'
 import { GRILLE_ORDI, VOILE_ORDI, VOILE_TELEPHONE } from '@/components/sections/chaudiere-reglages'
+import { PhotoNetteApresChargement } from '@/components/ui/PhotoNetteApresChargement'
 import type { Bloc1Page } from '@/lib/bloc1-pages'
 
 /**
@@ -21,11 +22,15 @@ import type { Bloc1Page } from '@/lib/bloc1-pages'
  *
  * Photo nette (#R70) : jamais `sizes` en pleine largeur d'écran ; le téléphone demande 780 px
  * (densité 3 : la photo de 1 350 px), l'ordinateur 1 920 px (densité 2 : la photo de 3 200 px).
+ * Au téléphone, une version légère d'abord (`telephoneLeger`), la nette dès la fin du chargement
+ * (PhotoNetteApresChargement) : la vitesse mobile ne recule pas.
  */
 const RIEN = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
 
 const TAILLES = {
   telephone: '(min-width: 768px) 1024px, 780px',
+  /** Premier affichage au téléphone : environ 770 px en densité 1,75 (la variante 828). */
+  telephoneLeger: '(min-width: 768px) 640px, 440px',
   ordi: '1920px',
 }
 
@@ -37,14 +42,19 @@ function Photo({ page, format, style }: { page: Bloc1Page; format: 'telephone' |
     alt: page.alt,
     fill: true,
     priority: true,
-    sizes: tel ? TAILLES.telephone : TAILLES.ordi,
+    sizes: tel ? TAILLES.telephoneLeger : TAILLES.ordi,
     quality: tel ? 60 : 70,
   })
   return (
     <picture>
       <source media={tel ? '(min-width: 1024px)' : '(max-width: 1023px)'} srcSet={RIEN} />
       {/* eslint-disable-next-line jsx-a11y/alt-text */}
-      <img {...props} className="object-cover" style={{ ...props.style, ...style }} />
+      <img
+        {...props}
+        className="object-cover"
+        style={{ ...props.style, ...style }}
+        data-tailles-nettes={tel ? TAILLES.telephone : undefined}
+      />
     </picture>
   )
 }
@@ -138,6 +148,7 @@ export function Bloc1Interieur({ page }: { page: Bloc1Page }) {
           </div>
         </div>
       </section>
+      <PhotoNetteApresChargement />
     </>
   )
 }
