@@ -1,6 +1,10 @@
 import { getSchemas } from '@/lib/content'
 import { ArbrePanne } from './ArbrePanne'
-import { CarteCommunes } from './CarteCommunes'
+import { SchemaFrame } from './SchemaFrame'
+import { CarteSecteur } from '@/components/sections/CarteSecteur'
+import { CARTE } from '@/components/sections/carte-reims-data'
+import Vivant from '@/components/ui/Vivant'
+import { siteConfig } from '@/config/site.config'
 import { DerouleUrgence } from './DerouleUrgence'
 import { DesembouageEtapes } from './DesembouageEtapes'
 import { EntretienObligation } from './EntretienObligation'
@@ -46,7 +50,20 @@ export function SchemaVisuel({ id, zoneSlug }: { id: string; zoneSlug?: string }
     case 'monoxyde':
       return <Monoxyde data={data.monoxyde} />
     case 'carte-communes':
-      return <CarteCommunes data={data['carte-communes']} zoneSlug={zoneSlug} />
+      // La vraie carte du secteur, la même qu'à l'accueil (Rémy 01/12/2026 : « on veut une vraie
+      // carte zone ») ; la commune de la page en braise.
+      return (
+        <SchemaFrame
+          id="carte-communes"
+          titre={data['carte-communes']?.titre}
+          source={data['carte-communes']?.source}
+          note={`Cercle pointillé : ${CARTE.km} km autour de ${siteConfig.city}, à vol d'oiseau. En vert : les ${CARTE.servies} communes de notre secteur.`}
+        >
+          <Vivant seuil={0.25} className="carte-secteur">
+            <CarteSecteur actuelle={zoneSlug} />
+          </Vivant>
+        </SchemaFrame>
+      )
   }
 }
 

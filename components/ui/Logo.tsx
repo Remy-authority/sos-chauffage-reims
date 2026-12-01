@@ -62,7 +62,7 @@ export function Logo({
             light ? 'text-braise-300' : 'text-braise-600'
           }`}
         >
-          {siteConfig.city} · {siteConfig.departmentName}
+          {siteConfig.city}
         </span>
       </span>
     </span>
