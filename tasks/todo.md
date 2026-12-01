@@ -13,7 +13,7 @@ Preuve AVANT (01/12) : les 25 expressions ont tous leurs mots sur la prod (0 man
 - [x] 5. Tarifs : bloc 1 (fourchette déjà sourcée), tableaux en vrai texte, formulaire de fin gardé, liens inchangés
 - [x] 6. Espacements 48 px au téléphone, jamais plus de 56 ; aucun id en double ; SuiviVisite une seule fois
 - [x] 7. Contrôles : curl des requêtes, check-texte --interieure x3, check-nettete, Lighthouse aperçu/prod, anti-copie, audit-design, captures 390/485/820/1440, controle.sh
-- [ ] 8. Relecture à froid (un seul sous-agent Opus neuf), défauts revérifiés
+- [x] 8. Relecture à froid (un seul sous-agent Opus neuf), défauts revérifiés (01/12 : 6 corrigés, 4 acceptés comme l'accueil, photos du bloc 1 aussi présentes ailleurs sur le site, signalé)
 - [ ] 9. Aperçu + captures à Rémy, question du GO
 - [ ] 10. Après GO : mise en ligne, curl 200, Rank OS travaux + capture, tâche cochée, Indexation, fin de site CODE 0, ETAT + todo
 
