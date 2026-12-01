@@ -14,8 +14,8 @@ Preuve AVANT (01/12) : les 25 expressions ont tous leurs mots sur la prod (0 man
 - [x] 6. Espacements 48 px au téléphone, jamais plus de 56 ; aucun id en double ; SuiviVisite une seule fois
 - [x] 7. Contrôles : curl des requêtes, check-texte --interieure x3, check-nettete, Lighthouse aperçu/prod, anti-copie, audit-design, captures 390/485/820/1440, controle.sh
 - [x] 8. Relecture à froid (un seul sous-agent Opus neuf), défauts revérifiés (01/12 : 6 corrigés, 4 acceptés comme l'accueil, photos du bloc 1 aussi présentes ailleurs sur le site, signalé)
-- [ ] 9. Aperçu + captures à Rémy, question du GO
-- [ ] 10. Après GO : mise en ligne, curl 200, Rank OS travaux + capture, tâche cochée, Indexation, fin de site CODE 0, ETAT + todo
+- [x] 9. Aperçu + captures à Rémy, question du GO (retouches de Rémy du 01/12 : logo sans « Marne », 7 j/7, vraie carte 40 km sur les communes ; GO « ok go »)
+- [x] 10. Après GO : main fddd2ae en ligne, curl 200 vrai titre, Rank OS travaux + capture + tâche cochée + Indexation de /services/depannage-climatisation (seule non indexée), cockpit 56aec8d, fin de site CODE 0 « aucun défaut », ETAT + todo
 
 # 22/11/2026 : REFONTE TÉLÉPHONE DE L'ACCUEIL (retours de Rémy sur l'aperçu atelier-22-11)
 Branche `atelier-22-11`. EN LIGNE le 22/11 (GO Rémy « Ok GO »), main b9d17aa.

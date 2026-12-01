@@ -1,5 +1,14 @@
 # ETAT.md — Journal de bord SOS Chauffage Reims
 
+## 01/12/2026 : BLOC 1 PARTOUT EN LIGNE (GO Rémy « ok go »), main fddd2ae
+
+- Kickoff Rémy du 30/11, branche `bloc1-partout` fusionnée en avance rapide. Bloc 1 de l'accueil (photo plein cadre de la prestation, formulaire inchangé) sur les 12 communes, 9 prestations et /tarifs ; 22 photos sans doublon, agrandies sur le Mac (0 €). URL, titles, descriptions, H1 inchangés, aucune page coupée.
+- Texte ouvert partout, une seule FAQ en bas ; 2 blocs de texte d'affilée au plus ; fonds alternés ; 48 px entre blocs au téléphone.
+- Retouches de Rémy du 01/12 : logo « SOS Chauffage / Reims » sans « Marne » ; description de l'accueil « Dépannage chaudière 24 h/24 et 7 j/7, prix annoncé avant de commencer. » ; la carte des communes (`CarteCommunes`, supprimée) remplacée par la vraie carte des 40 km de l'accueil (`components/sections/CarteSecteur.tsx`, commune de la page en couleur) sur les 12 pages de communes.
+- Preuves : production READY, curl 200 sur www avec le vrai titre, « 7 j/7 » et la nouvelle carte servis, robots index ; audit-design accueil CODE 0 « AUCUN DÉFAUT » (fddd2ae3) ; check-fin-de-site CODE 0 « OK : contrôle SEO et GEO complet, aucun défaut » (fddd2ae).
+- Acceptés et dits à Rémy : voile 0,86 du bloc 1 identique à l'accueil ; vitesse +0,1 à 0,3 s ; photos du bloc 1 aussi présentes ailleurs sur le site (~15 photos à payer pour les rendre uniques) ; 2 phrases de brouillons identiques au brouillon 188 de Metz (antérieures au chantier).
+- Rank OS (cockpit 56aec8d) : travaux du 01/12 (3 cases), capture, tâche `U-bloc1-partout-sos-chauffage-reims` cochée, Indexation = /services/depannage-climatisation seule (les autres pages sont indexées). Remesure le 15/12.
+
 ## 22/11/2026 : ATELIER ET NOTE GOOGLE EN LIGNE (GO Rémy « Ok GO »), main b9d17aa
 - Atelier « rue Joseph Cugnot, Tinqueux » (sans numéro ni nom) : carte des zones (point lumineux), contact, pied de page. Tout lit `siteConfig.atelier`.
 - Note « 5,0/5 sur Google · 20 avis » en encadré blanc au bloc 1 ; seuils 4,5 et 15 avis contrôlés dans `components/ui/Atelier.tsx` ; aucun lien, aucune date, aucune donnée structurée d'avis.
