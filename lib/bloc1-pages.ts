@@ -74,13 +74,13 @@ export const BLOC1_ZONES: Record<string, Reglage> = {
     accent: 'Saint-Brice-Courcelles',
     phrase: ['45,8 % des résidences principales', 'occupées par des locataires en 2023.'],
     photo: '/bloc1/zones-saint-brice-courcelles',
-    alt: 'Purgeur de radiateur ouvert avec un verre posé dessous',
+    alt: 'Manomètre de pression à cadran sur une tuyauterie de chauffage en cuivre',
   },
   sillery: {
     titre: ['Chauffagiste à Sillery,', 'toutes énergies'],
     phrase: ["L'électricité chauffe 43,6 % des foyers,", 'devant le gaz et les réseaux (29,4 %).'],
     photo: '/bloc1/zones-sillery',
-    alt: "Groupe de sécurité raccordé à un ballon d'eau chaude",
+    alt: "Ballon d'eau chaude électrique et ses raccords en cuivre, dans un cellier",
   },
   taissy: {
     titre: ['Chauffagiste à Taissy :', 'radiateurs, chaudière'],
@@ -92,7 +92,7 @@ export const BLOC1_ZONES: Record<string, Reglage> = {
     titre: ['Chauffagiste à Tinqueux,', 'chaudières gaz'],
     phrase: ['Gaz de ville ou réseau de chaleur', 'pour 80,4 % des foyers en 2023.'],
     photo: '/bloc1/zones-tinqueux',
-    alt: 'Chaudière murale à gaz ouverte, écran de contrôle allumé',
+    alt: "Main gantée qui montre le manomètre d'une chaudière murale à gaz",
   },
   'witry-les-reims': {
     titre: ['Chauffagiste à', 'Witry-lès-Reims'],
@@ -156,7 +156,7 @@ export const BLOC1_SERVICES: Record<string, Reglage> = {
     accent: 'à Reims',
     phrase: ['Air, boues ou vanne bloquée : nous purgeons,', 'libérons la vanne ou désembouons.'],
     photo: '/bloc1/services-radiateur',
-    alt: 'Radiateur en cours de purge',
+    alt: 'Clé de purge sur un radiateur, gouttes recueillies dans un verre',
   },
   'urgence-depannage-chauffage-chaudiere': {
     titre: ['Urgence chaudière', 'et chauffage à Reims'],

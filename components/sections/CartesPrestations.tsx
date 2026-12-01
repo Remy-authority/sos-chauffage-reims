@@ -11,8 +11,9 @@ import type { Service } from '@/lib/content'
 /**
  * Cartes des prestations sous le bloc 1 des communes (01/12/2026, Rémy 30/11 : « les cartes des
  * prestations fixes comme l'accueil ») : mêmes photos et mêmes pictos dessinés que l'accueil,
- * deux par deux sur ordinateur, une à une au téléphone, jamais un carrousel. Le titre et le texte
- * d'introduction de la commune sont posés au-dessus, mot pour mot.
+ * deux par deux sur ordinateur, une à une au téléphone, jamais un carrousel. Le titre au-dessus ;
+ * le texte d'introduction de la commune juste après les cartes, mot pour mot (kickoff Z7 : les
+ * cartes, PUIS le texte de zone).
  */
 export function CartesPrestations({
   titre,
@@ -35,7 +36,6 @@ export function CartesPrestations({
         <h2 id="prestations-commune" className="text-center text-3xl leading-snug text-craie-50 md:text-4xl">
           {titre}
         </h2>
-        {children && <div className="mx-auto mt-5 max-w-3xl space-y-4 text-center text-lg leading-relaxed text-craie-200">{children}</div>}
 
         <Vivant as="ul" seuil={0.1} className="mt-10 grid gap-4 md:grid-cols-2">
           {cartes.map((service, idx) => {
@@ -81,6 +81,8 @@ export function CartesPrestations({
             )
           })}
         </Vivant>
+
+        {children && <div className="mx-auto mt-10 max-w-3xl space-y-4 text-center text-lg leading-relaxed text-craie-200">{children}</div>}
       </div>
     </section>
   )

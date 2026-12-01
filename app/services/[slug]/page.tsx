@@ -18,7 +18,7 @@ import { BLOC1_SERVICES } from '@/lib/bloc1-pages'
 
 /**
  * Corps des prestations (01/12/2026) : les blocs vont deux par deux, chaque paire sur son
- * propre fond (craie puis blanc), pour qu'un visuel revienne au moins tous les deux blocs.
+ * propre fond (blanc et craie en alternance), pour qu'un visuel revienne au moins tous les deux blocs.
  * Mêmes blocs, même ordre, mêmes mots.
  */
 function parPaires(blocs: ContentBlock[]): ContentBlock[][] {
@@ -61,8 +61,11 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
     throw new Error(`Bloc 1 de ${service.slug} : titre absent ou différent du H1 « ${service.h1} »`)
   }
   const paires = parPaires(service.blocks)
-  // Le fond de la dernière section suit l'alternance des paires.
-  const fondFin = FOND[paires.length % 2]
+  // Fonds comptés depuis la fin : la dernière section (prix, liens) est blanche, pour que la FAQ
+  // (craie) qui la suit change de fond ; chaque section avant elle alterne (relecture du 01/12 :
+  // deux craie collées faisaient 96 px de vide au téléphone).
+  const fondAvantFin = (sectionsApres: number) => FOND[sectionsApres % 2]
+  const fondFin = fondAvantFin(0)
 
   return (
     <>
@@ -83,7 +86,10 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
       />
 
       {/* La réponse courte de la prestation, mot pour mot, et ses points clés. */}
-      <section className="bg-craie-50 py-12 lg:py-20" aria-label={`${service.navTitle} : l'essentiel`}>
+      <section
+        className={`${fondAvantFin(paires.length + 1)} py-12 lg:py-20`}
+        aria-label={`${service.navTitle} : l'essentiel`}
+      >
         <div className="mx-auto max-w-3xl px-6 lg:px-10">
           <div className="space-y-4 text-center text-lg leading-relaxed text-craie-700 lg:text-left">
             {enParagraphes(service.intro).map((p) => (
@@ -95,7 +101,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
       </section>
 
       {paires.map((paire, n) => (
-        <div key={paire[0].heading} className={`${FOND[n % 2]} py-12 lg:py-20`}>
+        <div key={paire[0].heading} className={`${fondAvantFin(paires.length - n)} py-12 lg:py-20`}>
           <div className="texte-page mx-auto max-w-3xl space-y-10 px-6 lg:px-10 [&>*:first-child>h2]:mt-0">
             {paire.map((b) => (
               <ServiceBlock key={b.heading} block={b} eager={service.blocks.indexOf(b) === firstImageIndex} />

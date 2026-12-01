@@ -10,7 +10,7 @@ export function RepereLocal({ fait, commune }: { fait?: FaitLocal; commune: stri
     <AnimatedSection
       as="aside"
       aria-label={`Repère local, ${commune}`}
-      className="mb-12 rounded-bloc border-l-4 border-braise-500 bg-white p-6 text-center shadow-pose sm:p-7 lg:text-left"
+      className="mb-12 rounded-bloc border-l-4 border-braise-500 bg-craie-50 p-6 text-center shadow-pose sm:p-7 lg:text-left"
     >
       <div className="flex flex-col items-center gap-2 lg:flex-row">
         <Landmark size={18} className="text-braise-600" aria-hidden="true" />
